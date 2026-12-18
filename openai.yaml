@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lullanizator"
+  short_description: "Português fictício com cinco níveis de humor e oralidade"
+  default_prompt: "Use $lullanizator para explicar por que uma reunião poderia ser um e-mail."
