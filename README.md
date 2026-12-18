@@ -10,7 +10,13 @@ A voz é inventada. Não representa uma pessoa, região ou grupo social. O humor
 
 ## Experimente
 
-Depois de instalar, envie este pedido no Codex.
+Depois de instalar, peça no Claude com as suas palavras.
+
+```text
+Use a Lullanizator para reescrever “Vamos investigar os problemas e voltaremos amanhã com uma resposta.”
+```
+
+No Codex, chame a skill pelo nome.
 
 ```text
 $lullanizator Reescreva “Vamos investigar os problemas e voltaremos amanhã com uma resposta.”
@@ -22,7 +28,29 @@ Uma resposta possível no nível padrão seria
 
 ## Instalação
 
-A skill usa apenas instruções em Markdown. É preciso um agente compatível com [Agent Skills](https://agentskills.io/specification). Ela não exige bibliotecas, scripts, chaves de API ou servidor próprio.
+A skill usa apenas instruções em Markdown. Funciona no Claude, no Codex e em outros agentes compatíveis com [Agent Skills](https://agentskills.io/specification). Ela não exige bibliotecas, scripts, chaves de API ou servidor próprio.
+
+### Claude
+
+1. Baixe o arquivo [lullanizator.zip](https://github.com/guirios-minus/lullanizator/releases/latest/download/lullanizator.zip). Não descompacte.
+2. Abra [claude.ai](https://claude.ai) no navegador ou o aplicativo do Claude para computador.
+3. Em **Settings > Capabilities**, confira se a execução de código e criação de arquivos está ligada.
+4. Vá em **Customize > Skills**, clique em **+**, depois em **Create skill** e escolha **Upload a skill**.
+5. Envie o `lullanizator.zip` e deixe a skill ligada na lista.
+6. Abra uma conversa nova e peça, por exemplo, `Use a Lullanizator para reescrever “Vamos resolver os problemas e voltar amanhã.”`
+
+Os nomes dos menus podem mudar conforme a versão e o idioma do aplicativo. Se a sua conta mostrar **Plugins** no lugar de **Customize**, use **Add** e depois **Upload plugin**.
+
+### Claude Code
+
+Baixe o projeto e abra um terminal na pasta que contém o arquivo `SKILL.md`.
+
+```sh
+mkdir -p "$HOME/.claude/skills/lullanizator" &&
+cp SKILL.md "$HOME/.claude/skills/lullanizator/"
+```
+
+Abra o `claude` e digite `/lullanizator` seguido do pedido.
 
 ### Codex CLI ou extensão de IDE
 
@@ -33,7 +61,8 @@ destino="$HOME/.agents/skills/lullanizator"
 mkdir -p "$HOME/.agents/skills" &&
 mkdir "$destino" &&
 cp SKILL.md "$destino/" &&
-cp -R agents "$destino/"
+mkdir "$destino/agents" &&
+cp openai.yaml "$destino/agents/"
 ```
 
 No Windows, abra o PowerShell na mesma pasta.
@@ -41,12 +70,12 @@ No Windows, abra o PowerShell na mesma pasta.
 ```powershell
 $destino = Join-Path $HOME ".agents/skills/lullanizator"
 if (Test-Path -LiteralPath $destino) { throw "A pasta de destino já existe." }
-New-Item -ItemType Directory -Path $destino -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $destino "agents") -Force | Out-Null
 Copy-Item -LiteralPath "./SKILL.md" -Destination $destino
-Copy-Item -LiteralPath "./agents" -Destination $destino -Recurse
+Copy-Item -LiteralPath "./openai.yaml" -Destination (Join-Path $destino "agents")
 ```
 
-Para usar em apenas um projeto, coloque `SKILL.md` e a pasta `agents` em `.agents/skills/lullanizator/` na raiz desse projeto. Escolha um único local de instalação.
+Para usar em apenas um projeto, coloque `SKILL.md` em `.agents/skills/lullanizator/` e `openai.yaml` em `.agents/skills/lullanizator/agents/`, na raiz desse projeto. Escolha um único local de instalação.
 
 Abra o Codex, confira a lista com `/skills` e digite `$lullanizator` seguido do pedido. Se a skill não aparecer, confira se não há uma pasta duplicada entre `lullanizator` e `SKILL.md`.
 
@@ -71,6 +100,8 @@ Todos os níveis começam com **Nóis vai fazê um negócio aqui...**. Compare o
 | 5 | Redundâncias e voltas na frase | cê veja bem, de primeiro nóis vai resorvê os pobrema. E dispois, quando chegá amanhã, nóis volta de novo outra vez. |
 
 ## Mais exemplos
+
+Os exemplos usam a chamada do Codex. No Claude, troque `$lullanizator` por “Use a Lullanizator para”.
 
 ### Recado com data, valor e condição
 
@@ -120,7 +151,7 @@ A redação pode variar entre modelos e execuções. Confira a abertura, os nome
 | Arquivo | Função |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Regras, vocabulário, cinco níveis e exemplos de referência. É autossuficiente. |
-| [agents/openai.yaml](agents/openai.yaml) | Nome, descrição curta e sugestão de primeiro pedido em interfaces compatíveis. |
+| [openai.yaml](openai.yaml) | Nome, descrição curta e sugestão de primeiro pedido no Codex. Na instalação, fica dentro da pasta `agents`. |
 | [README.md](README.md) | Instalação, exemplos e verificações. |
 
 Para personalizar a voz, edite o repertório em `SKILL.md`. Para mudar o nível padrão, atualize também a tabela e os exemplos deste README.
